@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سَنا — ملخص فكرة منتج SaaS (B2B)</title>
+  <style>
+    :root {
+      --background: #f8f7f4;
+      --card: #ffffff;
+      --secondary: #f2efe9;
+      --secondary-foreground: #2c2a26;
+      --border: #e5e0d6;
+      --foreground: #1b2220;
+      --muted-foreground: #5a605d;
+      --primary: #1c2426;
+      --primary-foreground: #ffffff;
+      --warning: #d48c00;
+      --success: #1b7f4b;
+      --chart-1: #1c2426;
+      --chart-2: #2563eb;
+      --chart-3: #d48c00;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #121516;
+        --card: #1a1f21;
+        --secondary: #242b2e;
+        --secondary-foreground: #e6ebe9;
+        --border: #2d3538;
+        --foreground: #f2f5f4;
+        --muted-foreground: #a4b0ac;
+        --primary: #e5a31a;
+        --primary-foreground: #121516;
+        --warning: #f0ad24;
+        --success: #34c279;
+        --chart-1: #e5a31a;
+        --chart-2: #60a5fa;
+        --chart-3: #f59e0b;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", "Geeza Pro", "Tahoma", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 32px 24px 56px; }
+    }
+
+    /* Header */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .hero { padding: 32px; }
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -64px;
+      left: -64px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      opacity: 0.22;
+      pointer-events: none;
+      background: radial-gradient(circle, var(--warning) 0%, transparent 70%);
+    }
+
+    .hero-top {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .badge .dot { opacity: 0.45; }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+    }
+
+    .sun-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--background);
+      flex-shrink: 0;
+    }
+
+    .callout {
+      position: relative;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--warning);
+      font-size: 15px;
+    }
+
+    .callout p { margin: 0; }
+
+    /* Nav Tabs */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 8px 0;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted-foreground);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    /* Sections & Cards */
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hidden { display: none !important; }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 24px; }
+    }
+
+    .card-highlight {
+      border: 2px solid var(--warning);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .subcard {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    .subcard h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .subcard p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .subcard ul {
+      margin: 8px 0 0;
+      padding: 0 18px 0 0;
+      color: var(--muted-foreground);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* KPIs */
+    .kpi {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .kpi p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    /* Modules */
+    .module-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    .module-card.core {
+      border: 2px solid var(--warning);
+    }
+
+    .module-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warning);
+    }
+
+    .module-card h3 {
+      margin: 4px 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .module-card ul {
+      margin: 0;
+      padding: 0 18px 0 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rev-pill {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 13px;
+      background: var(--background);
+    }
+
+    thead tr {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    th { font-weight: 700; }
+
+    .text-muted { color: var(--muted-foreground); }
+    .font-bold { font-weight: 700; }
+    .num { font-variant-numeric: tabular-nums; text-align: left; }
+
+    .total-row {
+      background: color-mix(in srgb, var(--success) 12%, transparent);
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* Buttons & Simulator */
+    .btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--secondary); }
+
+    .sim-panel {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slider-label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Roadmap */
+    .roadmap-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .roadmap-item {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+
+    .phase-tag {
+      flex-shrink: 0;
+      width: 96px;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .roadmap-item p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    .roadmap-item strong { color: var(--foreground); }
+
+    /* Sources */
+    .sources-list {
+      margin: 0;
+      padding: 0 0 0 20px;
+      direction: ltr;
+      text-align: left;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footnote {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    @media print {
+      .nav-wrap, #toggleSimBtn, #resetSimBtn, #simPanel { display: none !important; }
+      .section-group { display: flex !important; }
+      body { background: #fff; }
+      .card, .hero { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-top">
+        <div>
+          <div class="badge">
+            <span>ملخص فكرة منتج SaaS (B2B)</span>
+            <span class="dot">·</span>
+            <span>واكب</span>
+            <span class="dot">·</span>
+            <span>ديسمبر 2026</span>
+          </div>
+          <h1>سَنا</h1>
+          <p class="hero-sub">منصة ذكية للطاقة الشمسية: من سطح المصنع إلى محطة شغالة</p>
+        </div>
+        <div class="sun-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="7" fill="var(--warning)" />
+            <g stroke="var(--warning)" stroke-width="2" stroke-linecap="round">
+              <line x1="16" y1="3" x2="16" y2="6" />
+              <line x1="16" y1="26" x2="16" y2="29" />
+              <line x1="3" y1="16" x2="6" y2="16" />
+              <line x1="26" y1="16" x2="29" y2="16" />
+              <line x1="6.8" y1="6.8" x2="8.9" y2="8.9" />
+              <line x1="23.1" y1="23.1" x2="25.2" y2="25.2" />
+              <line x1="25.2" y1="6.8" x2="23.1" y2="8.9" />
+              <line x1="8.9" y1="23.1" x2="6.8" y2="25.2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="callout">
+        <p>«سَنا» تساعد مقاولي الطاقة الشمسية في السعودية على إيجاد المصانع المناسبة، وتصميم النظام وإعداد العرض المالي وملف الترخيص في دقائق. وبعد التركيب تراقب المحطة وتحدد التوقيت الأنسب للتنظيف.</p>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-wrap" aria-label="أقسام الوثيقة">
+      <div class="tab-bar">
+        <button data-tab="all" class="tab-btn active">عرض الكل</button>
+        <button data-tab="overview" class="tab-btn">01–02 المشكلة والسوق</button>
+        <button data-tab="solution" class="tab-btn">03–04 الحل والعملاء</button>
+        <button data-tab="revenue" class="tab-btn">05 نموذج الربح</button>
+        <button data-tab="market" class="tab-btn">06–07 المنافسون وواكب</button>
+        <button data-tab="roadmap" class="tab-btn">08–10 الخارطة والقرار</button>
+      </div>
+    </nav>
+
+    <!-- GROUP 1 -->
+    <div data-group="overview" class="section-group">
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">01</span>
+            <h2>المشكلة</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>المقاول يضيع وقتًا طويلًا قبل أن يكسب العميل</h3>
+            <p>زيارة الموقع، ورسم السطح يدويًا، وحساب الإنتاج على Excel، ثم إعداد عرض مالي، وكل هذا قبل أن يعرف إن كان العميل جادًا.</p>
+          </div>
+          <div class="subcard">
+            <h3>إجراءات الربط أصبحت أكثر تفصيلًا</h3>
+            <p>اللائحة الجديدة تقسم الأنظمة إلى فئات، ولكل فئة متطلباتها من مقاول معتمد ودراسة أثر على الشبكة وتراخيص.</p>
+          </div>
+          <div class="subcard">
+            <h3>الغبار يأكل الإنتاج</h3>
+            <p>تراكم الأتربة قد يخفض أداء الألواح من 2% إلى 50% حسب المنطقة. والتنظيف يتم غالبًا بجدول ثابت، لا بحسب الحاجة الفعلية.</p>
+          </div>
+          <div class="subcard">
+            <h3>الأدوات المتاحة غير مصممة للسوق السعودي</h3>
+            <p>برامج التصميم العالمية لا تدعم العربية، ولا التعرفة السعودية، ولا إجراءات الهيئة.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">02</span>
+            <h2>لماذا الآن؟</h2>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="kpi" style="border-top-color: var(--success);">
+            <div class="kpi-val" style="color: var(--success);">50 MW</div>
+            <p>الحد الأعلى الجديد لأنظمة الاستهلاك الذاتي، بعد أن كان 2 ميجاوات (لائحة SERA، نوفمبر 2026)</p>
+          </div>
+          <div class="kpi" style="border-top-color: var(--primary);">
+            <div class="kpi-val" style="color: var(--primary);">~39%</div>
+            <p>نمو سنوي متوقع لطاقة المصانع والمباني التجارية حتى 2031 (تقدير Mordor)</p>
+          </div>
+          <div class="kpi" style="border-top-color: var(--warning);">
+            <div class="kpi-val" style="color: var(--warning);">7–11</div>
+            <p>سنوات لاسترداد التكلفة على أسطح المباني الصناعية والتجارية في الرياض</p>
+          </div>
+          <div class="kpi" style="border-top-color: var(--chart-2);">
+            <div class="kpi-val" style="color: var(--chart-2);">158 km²</div>
+            <p>مساحة أسطح صالحة فنيًا في الرياض وحدها</p>
+          </div>
+        </div>
+        <p style="margin: 0;">السوق ينتقل من المحطات الحكومية الضخمة إلى تركيبات المصانع والمباني التجارية، وهذه شريحة كبيرة العدد ومتوسطة الحجم وتحتاج أدوات رقمية. واللائحة الجديدة صدرت قبل أسابيع، فمن يدخل أولًا بأداة تبسّط الإجراءات يكسب المقاولين مبكرًا.</p>
+      </section>
+    </div>
+
+    <!-- GROUP 2 -->
+    <div data-group="solution" class="section-group">
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">03</span>
+            <h2>الحل: ثلاث وحدات تغطي دورة حياة المحطة</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="module-card">
+            <div>
+              <div class="module-kicker">الوحدة 1</div>
+              <h3>خريطة الأسطح</h3>
+              <ul>
+                <li>مسح المدن الصناعية من صور الأقمار الصناعية</li>
+                <li>لكل مبنى: المساحة الصالحة، والسعة الممكنة، ومدة الاسترداد التقديرية</li>
+                <li>ترتيب المصانع حسب جدوى المشروع</li>
+              </ul>
+            </div>
+            <div class="rev-pill">إيراد: بيع العملاء المحتملين للمقاولين</div>
+          </div>
+
+          <div class="module-card core">
+            <div>
+              <div class="module-kicker">الوحدة 2 · قلب المنتج</div>
+              <h3>المصمم والعرض والترخيص</h3>
+              <ul>
+                <li>تصميم تلقائي للألواح على السطح</li>
+                <li>محاكاة الإنتاج مع خسارة الغبار المحلية</li>
+                <li>عرض مالي بالعربي على التعرفة السعودية</li>
+                <li>تجهيز ملف الربط حسب فئة النظام</li>
+              </ul>
+            </div>
+            <div class="rev-pill">إيراد: اشتراك لكل مستخدم + رسوم لكل ملف</div>
+          </div>
+
+          <div class="module-card">
+            <div>
+              <div class="module-kicker">الوحدة 3</div>
+              <h3>المراقبة والتنظيف الذكي</h3>
+              <ul>
+                <li>ربط إنفرترز من ماركات مختلفة في لوحة واحدة</li>
+                <li>كشف أي انخفاض في الإنتاج</li>
+                <li>تحديد الوقت الأنسب للتنظيف، وإصدار أوامر العمل</li>
+                <li>تقرير الطاقة والانبعاثات (ESG)</li>
+              </ul>
+            </div>
+            <div class="rev-pill">إيراد: اشتراك سنوي لكل كيلووات</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin: 4px 0 10px; font-size: 14px; font-weight: 700;">رحلة العميل</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 110px;">المرحلة</th>
+                  <th>ماذا يحدث</th>
+                  <th style="width: 210px;">من يدفع</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold">الاكتشاف</td>
+                  <td class="text-muted">المقاول يفتح الخريطة، ويختار مصنعًا في المدينة الصناعية الثانية بالرياض بسطح 12,000 م²</td>
+                  <td>المقاول (عميل محتمل)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold">البيع</td>
+                  <td class="text-muted">في دقائق يحصل على تصميم مبدئي وعرض مالي بالعربي يرسله للمصنع</td>
+                  <td>المقاول (اشتراك)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold">الترخيص</td>
+                  <td class="text-muted">المنصة تجهز مستندات الفئة المناسبة ودراسة الأثر المبدئية</td>
+                  <td>المقاول (رسوم ملف)</td>
+                </tr>
+                <tr>
+                  <td class="font-bold">التشغيل</td>
+                  <td class="text-muted">بعد التركيب تتحول المحطة تلقائيًا إلى المراقبة، والمصنع يرى الإنتاج والتوفير</td>
+                  <td>المصنع أو شركة الصيانة (اشتراك سنوي)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">04</span>
+            <h2>العملاء المستهدفون</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>العميل الأول: من يدفع من اليوم الأول</h3>
+            <ul>
+              <li>مقاولو الطاقة الشمسية المعتمدون، صغارًا ومتوسطين</li>
+              <li>الاستشاريون الهندسيون الذين يعدّون دراسات الربط</li>
+              <li>شركات خدمات الطاقة (ESCO)، و«ترشيد» شريك محتمل وليس منافسًا</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>العميل الثاني: إيراد متكرر</h3>
+            <ul>
+              <li>المصانع في المدن الصناعية (مدن) بعد التركيب</li>
+              <li>شركات التشغيل والصيانة (O&amp;M) للمحطات المتوسطة</li>
+              <li>المجمعات التجارية والمستودعات وسلاسل التجزئة</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- GROUP 3 -->
+    <div data-group="revenue" class="section-group">
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">05</span>
+            <h2>نموذج الربح</h2>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="toggleSimBtn" class="btn">تخصيص الافتراضات</button>
+            <button id="resetSimBtn" class="btn hidden">إعادة للأصل</button>
+          </div>
+        </div>
+
+        <p style="margin: 0;" class="text-muted">
+          سيناريو توضيحي للسنة الثانية. <strong style="color: var(--foreground);">كل الأسعار والأعداد افتراضات مبدئية</strong> يجب التحقق منها مع المقاولين قبل اعتمادها.
+        </p>
+
+        <div id="simPanel" class="sim-panel hidden">
+          <div class="font-bold" style="font-size: 13px;">محاكاة تفاعلية لافتراضات السنة الثانية</div>
+          <div class="grid-2">
+            <label class="slider-label">
+              <div class="slider-row">
+                <span class="text-muted">شركات المقاولين (× مستخدمَيْن × 1,200 ريال/شهر)</span>
+                <span id="valCompanies" class="font-bold">40 شركة</span>
+              </div>
+              <input id="inCompanies" type="range" min="10" max="120" step="5" value="40" />
+            </label>
+            <label class="slider-label">
+              <div class="slider-row">
+                <span class="text-muted">ملفات الترخيص السنوية (× 500 ريال)</span>
+                <span id="valFiles" class="font-bold">600 ملف</span>
+              </div>
+              <input id="inFiles" type="range" min="100" max="2000" step="50" value="600" />
+            </label>
+            <label class="slider-label">
+              <div class="slider-row">
+                <span class="text-muted">عملاء محتملون مؤهلون (× 200 ريال)</span>
+                <span id="valLeads" class="font-bold">1,500 عميل</span>
+              </div>
+              <input id="inLeads" type="range" min="250" max="5000" step="100" value="1500" />
+            </label>
+            <label class="slider-label">
+              <div class="slider-row">
+                <span class="text-muted">السعة المراقَبة (× 10 ريال/كيلووات سنويًا)</span>
+                <span id="valMw" class="font-bold">60 ميجاوات</span>
+              </div>
+              <input id="inMw" type="range" min="10" max="200" step="5" value="60" />
+            </label>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; font-size: 12px;">
+            <span class="text-muted">توزيع مصادر الإيراد السنوي</span>
+            <span id="barTotalLabel" class="font-bold">2,352,000 ريال</span>
+          </div>
+          <div class="bar-track">
+            <div id="segSub" class="bar-seg" style="width: 49%; background: var(--chart-1);"></div>
+            <div id="segLic" class="bar-seg" style="width: 12.75%; background: var(--chart-2);"></div>
+            <div id="segLead" class="bar-seg" style="width: 12.75%; background: var(--chart-3);"></div>
+            <div id="segMon" class="bar-seg" style="width: 25.5%; background: var(--success);"></div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background: var(--chart-1);"></span>اشتراك المقاولين (<span id="pctSub">49%</span>)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--success);"></span>المراقبة والتنظيف (<span id="pctMon">26%</span>)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--chart-2);"></span>ملفات الترخيص (<span id="pctLic">13%</span>)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--chart-3);"></span>عملاء محتملون (<span id="pctLead">13%</span>)</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>مصدر الإيراد</th>
+                <th>الافتراض</th>
+                <th class="num">إيراد سنوي (ريال)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">اشتراك المقاولين</td>
+                <td id="descSub" class="text-muted">40 شركة × مستخدمَيْن × 1,200 ريال شهريًا</td>
+                <td id="revSub" class="font-bold num">1,152,000</td>
+              </tr>
+              <tr>
+                <td class="font-bold">رسوم ملفات الترخيص</td>
+                <td id="descLic" class="text-muted">600 ملف × 500 ريال</td>
+                <td id="revLic" class="font-bold num">300,000</td>
+              </tr>
+              <tr>
+                <td class="font-bold">عملاء محتملون مؤهلون</td>
+                <td id="descLead" class="text-muted">1,500 عميل × 200 ريال</td>
+                <td id="revLead" class="font-bold num">300,000</td>
+              </tr>
+              <tr>
+                <td class="font-bold">المراقبة والتنظيف الذكي</td>
+                <td id="descMon" class="text-muted">60 ميجاوات مراقَبة × 10 ريال لكل كيلووات سنويًا</td>
+                <td id="revMon" class="font-bold num">600,000</td>
+              </tr>
+              <tr class="total-row">
+                <td>الإجمالي</td>
+                <td></td>
+                <td id="revTotal" class="num" style="font-size: 15px;">2,352,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin: 0;" class="text-muted">
+          الإيراد المتكرر من المراقبة يزيد كل سنة لأن كل محطة جديدة تضاف إلى القاعدة وتبقى لسنوات طويلة، بينما إيراد التصميم والترخيص مرتبط بحجم المبيعات.
+        </p>
+      </section>
+    </div>
+
+    <!-- GROUP 4 -->
+    <div data-group="market" class="section-group">
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">06</span>
+            <h2>المنافسون</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 190px;">المنافس</th>
+                <th>ما يقدمه</th>
+                <th>الفجوة التي تملؤها «سَنا»</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">Aurora Solar</td>
+                <td class="text-muted">تصميم وعروض أسعار، قوي في السوق الأمريكي</td>
+                <td>لا عربية، ولا تعرفة سعودية، ولا إجراءات SERA</td>
+              </tr>
+              <tr>
+                <td class="font-bold">OpenSolar</td>
+                <td class="text-muted">تصميم مجاني يربح من شركائه</td>
+                <td>غير مهيأ لإجراءات الربط المحلية وبيانات الغبار</td>
+              </tr>
+              <tr>
+                <td class="font-bold">PVsyst / PVcase</td>
+                <td class="text-muted">محاكاة هندسية للمحطات الكبيرة</td>
+                <td>أدوات مهندسين، لا تبيع ولا تجهز ملفات</td>
+              </tr>
+              <tr>
+                <td class="font-bold">Raptor Maps / Power Factors</td>
+                <td class="text-muted">مراقبة وفحص للمحطات الضخمة</td>
+                <td>مكلفة وموجهة للمحطات الكبيرة، لا للمصانع</td>
+              </tr>
+              <tr>
+                <td class="font-bold">بوابات الإنفرترز مثل Huawei وSMA</td>
+                <td class="text-muted">مراقبة مجانية لماركة واحدة</td>
+                <td>لا تجمع الماركات، ولا تقترح توقيت التنظيف</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">07</span>
+            <h2>لماذا واكب؟</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>فريق الذكاء الاصطناعي</h3>
+            <ul>
+              <li>كشف الأسطح والعوائق من صور الأقمار الصناعية</li>
+              <li>نموذج تنبؤ بخسارة الغبار وتوقيت التنظيف</li>
+              <li>كشف الأعطال من بيانات الإنفرترز</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>فريق GIS</h3>
+            <ul>
+              <li>خريطة الأسطح وطبقات المدن الصناعية</li>
+              <li>بيانات الإشعاع الشمسي والغبار حسب المنطقة</li>
+              <li>إضافة اختيارية لاحقًا: فحص حراري بالدرون</li>
+            </ul>
+          </div>
+        </div>
+        <div class="subcard">
+          <p style="color: var(--foreground);"><strong>الميزة التنافسية هي البيانات المحلية المتراكمة:</strong> كل محطة مراقَبة تحسّن نموذج الغبار والإنتاج، وهذا ما يصعب على المنافس نسخه بسرعة.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- GROUP 5 -->
+    <div data-group="roadmap" class="section-group">
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">08</span>
+            <h2>خارطة الطريق</h2>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="roadmap-item">
+            <span class="phase-tag" style="background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success);">0–3 أشهر</span>
+            <p><strong>التحقق:</strong> مقابلة 10 مقاولين معتمدين، ودراسة اللائحة الجديدة تفصيليًا، ونموذج أولي لخريطة أسطح مدينة صناعية واحدة في الرياض.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="phase-tag" style="background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary);">3–6 أشهر</span>
+            <p><strong>MVP:</strong> المصمم والعرض المالي العربي، مع خريطة أسطح لمدينة صناعية واحدة. إطلاق تجريبي مع 5 مقاولين بسعر مخفض.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="phase-tag" style="background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning);">6–12 شهرًا</span>
+            <p><strong>الترخيص والتوسع:</strong> تجهيز ملفات الربط لكل الفئات، وتوسيع الخريطة لكل مدن الرياض والشرقية وجدة، وبدء البيع التجاري.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="phase-tag" style="background: color-mix(in srgb, var(--chart-2) 15%, transparent); color: var(--chart-2);">12–18 شهرًا</span>
+            <p><strong>الإيراد المتكرر:</strong> وحدة المراقبة والتنظيف الذكي، وتقارير ESG، وتكامل مع ماركات الإنفرترز الأشهر.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">09</span>
+            <h2>المخاطر وطرق التعامل معها</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 240px;">الخطر</th>
+                <th>المعالجة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold">بطء تبنّي المصانع للطاقة الشمسية</td>
+                <td class="text-muted">البدء بالمقاولين لأنهم يدفعون مقابل أداة توفر وقتهم، بغض النظر عن سرعة السوق</td>
+              </tr>
+              <tr>
+                <td class="font-bold">عدم وجود بوابة إلكترونية للربط</td>
+                <td class="text-muted">تجهيز المستندات بصيغ جاهزة للتقديم اليدوي، والتكامل لاحقًا عند توفر بوابة</td>
+              </tr>
+              <tr>
+                <td class="font-bold">دقة كشف الأسطح من الأقمار الصناعية</td>
+                <td class="text-muted">اعتماد التصميم كمبدئي للبيع، مع مراجعة المهندس قبل التنفيذ</td>
+              </tr>
+              <tr>
+                <td class="font-bold">دخول منافس عالمي للسوق</td>
+                <td class="text-muted">السبق في التوطين، وبيانات الغبار المحلية، والعلاقة المباشرة مع المقاولين</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card-highlight">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-num">10</span>
+            <h2>المطلوب للقرار</h2>
+          </div>
+        </div>
+        <ul style="margin: 0; padding: 0 20px 0 0; display: flex; flex-direction: column; gap: 10px;">
+          <li>موافقة على مرحلة تحقق مدتها <strong>3 أشهر</strong> بفريق صغير: مطور، ومحلل GIS، ومهندس AI بدوام جزئي.</li>
+          <li>هدف المرحلة: <strong>10 مقابلات مع مقاولين</strong>، ونموذج أولي لخريطة أسطح، و<strong>3 خطابات اهتمام موقعة على الأقل</strong>.</li>
+        </ul>
+      </section>
+
+      <footer class="card">
+        <div class="section-header" style="padding-bottom: 8px;">
+          <h2 style="font-size: 15px;">المصادر</h2>
+        </div>
+        <ol class="sources-list">
+          <li>pv magazine — Saudi Arabia expands self-consumption rules to 50 MW (Nov 2026)</li>
+          <li>Aleqt — SERA updated self-consumption renewable energy regulation (Nov 2026)</li>
+          <li>Mordor Intelligence — Saudi Arabia Solar Energy Market 2026–2031</li>
+          <li>Construction Briefing — Going Green: Rooftop solar potential in the GCC (Riyadh payback 7–11 yrs)</li>
+          <li>Al Riyadh Daily — Yellow Door Energy interview (Riyadh suitable rooftop area)</li>
+          <li>Al Garni, Energies 2022 — The Impact of Soiling on PV Module Performance in Saudi Arabia</li>
+          <li>SolarQuarter — Tarshid &amp; TALCO 4.5 MW rooftop project, Green MODON Initiative (May 2026)</li>
+          <li>KAPSARC Saudi Arabia Renewables Tracker (Aug 2026)</li>
+        </ol>
+        <p class="footnote">الأرقام السوقية تقديرات من جهات بحثية، وأرقام الإيراد افتراضات توضيحية للنقاش.</p>
+      </footer>
+    </div>
+
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const groups = document.querySelectorAll('.section-group');
+
+    function setActiveTab(tab) {
+      tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      groups.forEach(g => g.classList.toggle('hidden', tab !== 'all' && g.dataset.group !== tab));
+    }
+
+    tabBtns.forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
+
+    const toggleSimBtn = document.getElementById('toggleSimBtn');
+    const resetSimBtn = document.getElementById('resetSimBtn');
+    const simPanel = document.getElementById('simPanel');
+
+    const inCompanies = document.getElementById('inCompanies');
+    const inFiles = document.getElementById('inFiles');
+    const inLeads = document.getElementById('inLeads');
+    const inMw = document.getElementById('inMw');
+
+    const fmt = n => n.toLocaleString('en-US');
+
+    function updateRevenue() {
+      const companies = Number(inCompanies.value);
+      const files = Number(inFiles.value);
+      const leads = Number(inLeads.value);
+      const mw = Number(inMw.value);
+
+      const sub = companies * 2 * 1200 * 12;
+      const lic = files * 500;
+      const lead = leads * 200;
+      const mon = mw * 1000 * 10;
+      const total = sub + lic + lead + mon;
+
+      document.getElementById('valCompanies').textContent = `${fmt(companies)} شركة`;
+      document.getElementById('valFiles').textContent = `${fmt(files)} ملف`;
+      document.getElementById('valLeads').textContent = `${fmt(leads)} عميل`;
+      document.getElementById('valMw').textContent = `${fmt(mw)} ميجاوات`;
+
+      document.getElementById('descSub').textContent = `${fmt(companies)} شركة × مستخدمَيْن × 1,200 ريال شهريًا`;
+      document.getElementById('descLic').textContent = `${fmt(files)} ملف × 500 ريال`;
+      document.getElementById('descLead').textContent = `${fmt(leads)} عميل × 200 ريال`;
+      document.getElementById('descMon').textContent = `${fmt(mw)} ميجاوات مراقَبة × 10 ريال لكل كيلووات سنويًا`;
+
+      document.getElementById('revSub').textContent = fmt(sub);
+      document.getElementById('revLic').textContent = fmt(lic);
+      document.getElementById('revLead').textContent = fmt(lead);
+      document.getElementById('revMon').textContent = fmt(mon);
+      document.getElementById('revTotal').textContent = fmt(total);
+      document.getElementById('barTotalLabel').textContent = `${fmt(total)} ريال`;
+
+      const pSub = (sub / total) * 100;
+      const pLic = (lic / total) * 100;
+      const pLead = (lead / total) * 100;
+      const pMon = (mon / total) * 100;
+
+      document.getElementById('segSub').style.width = `${pSub}%`;
+      document.getElementById('segLic').style.width = `${pLic}%`;
+      document.getElementById('segLead').style.width = `${pLead}%`;
+      document.getElementById('segMon').style.width = `${pMon}%`;
+
+      document.getElementById('pctSub').textContent = `${Math.round(pSub)}%`;
+      document.getElementById('pctLic').textContent = `${Math.round(pLic)}%`;
+      document.getElementById('pctLead').textContent = `${Math.round(pLead)}%`;
+      document.getElementById('pctMon').textContent = `${Math.round(pMon)}%`;
+    }
+
+    toggleSimBtn.addEventListener('click', () => {
+      const isHidden = simPanel.classList.toggle('hidden');
+      resetSimBtn.classList.toggle('hidden', isHidden);
+      toggleSimBtn.textContent = isHidden ? 'تخصيص الافتراضات' : 'إخفاء المحاكاة';
+    });
+
+    resetSimBtn.addEventListener('click', () => {
+      inCompanies.value = 40;
+      inFiles.value = 600;
+      inLeads.value = 1500;
+      inMw.value = 60;
+      updateRevenue();
+    });
+
+    [inCompanies, inFiles, inLeads, inMw].forEach(el => el.addEventListener('input', updateRevenue));
+    updateRevenue();
+  </script>
+</body>
+</html>
