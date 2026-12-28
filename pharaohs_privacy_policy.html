@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية الفراعنة الرياضية — سياسة الخصوصية | Pharaohs Sports Academy Privacy Policy</title>
+  <link rel="icon" type="image/png" href="./pharaohs-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1B6B28;
+      --primary-dark: #14521E;
+      --primary-soft: #E1EFE3;
+      --gold: #B8860B;
+      --gold-soft: #FAF3DC;
+      --ink: #1D2421;
+      --ink-muted: #58635C;
+      --chalk: #F6F4EE;
+      --surface: #FFFFFF;
+      --line: #E2E6E0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--chalk);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.8;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 26px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border: 2px solid var(--gold);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(29, 36, 33, 0.07);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    ul {
+      margin-top: 8px;
+      padding-inline-start: 22px;
+    }
+
+    li {
+      margin-bottom: 7px;
+      color: var(--ink);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .badge.gold {
+      background-color: var(--gold-soft);
+      color: #7A5800;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-item {
+      background-color: var(--chalk);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .brand-logo {
+        width: 58px;
+        height: 58px;
+      }
+      header h1 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./pharaohs-logo.png" alt="شعار أكاديمية الفراعنة الرياضية - Pharaohs Sports Academy Logo" class="brand-logo" />
+        <div>
+          <h1 id="header-title">أكاديمية الفراعنة الرياضية</h1>
+          <p id="header-sub">سياسة الخصوصية وحماية البيانات — دولة الكويت (تأسست ٢٠١٢)</p>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btn-ar" onclick="setLang('ar')">العربية</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <!-- Arabic Content -->
+    <main id="content-ar" dir="rtl" lang="ar">
+      <div class="card">
+        <div class="badge-row">
+          <span class="badge">آخر تحديث: ديسمبر 2026</span>
+          <span class="badge gold">Pharaohs Sports Academy — Kuwait</span>
+        </div>
+        <h2>1. مقدمة والتزامنا بالخصوصية</h2>
+        <p>
+          تلتزم <strong>أكاديمية الفراعنة الرياضية</strong> (أول أكاديمية مصرية على أرض الكويت متخصصة في تدريب كرة القدم والأنشطة الرياضية منذ عام 2012) بحماية خصوصية اللاعبين وأولياء الأمور والمدربين ومستخدمي تطبيقنا وخدماتنا الرقمية.
+        </p>
+        <p>
+          توضح هذه السياسة كيفية جمع البيانات واستخدامها وحمايتها عند استخدام تطبيق الأكاديمية لمتابعة الاشتراكات، الجداول التدريبية، الحضور، التقييمات، والمدفوعات في فروعنا بالكويت (السالمية، البوليفارد، ميدان حولي، الفروانية، الفنطاس، وأبو حليفة).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>2. البيانات التي نقوم بجمعها</h2>
+        <ul>
+          <li><strong>بيانات الحساب والملف الشخصي:</strong> الاسم بالعربية والإنجليزية، رقم الهاتف، البريد الإلكتروني (اختياري)، تاريخ الميلاد لتحديد الفئة العمرية، والجنس، وبيانات ولي الأمر (الأب، الأم، الجد/الجدة، أو الوصي القانوني).</li>
+          <li><strong>بيانات النشاط الرياضي والأكاديمي:</strong> الفرع، الرياضة أو البرنامج (كرة القدم، حراسة المرمى، المعسكر الصيفي)، المجموعة التدريبية، سجل الحضور والغياب، وحصص التعويض، والتقييمات الفنية والبدنية.</li>
+          <li><strong>بيانات الاشتراكات والمدفوعات:</strong> تفاصيل الباقات، الفواتير، الإيصالات المالية، ومتجر الأكاديمية. لا يقوم التطبيق بتخزين بيانات البطاقات البنكية الحساسة على جهاز المستخدم.</li>
+          <li><strong>الوسائط والمحتوى:</strong> الصورة الشخصية للاعب (اختيارية) والصور أو مقاطع الفيديو التدريبية التي تنشرها إدارة الأكاديمية.</li>
+          <li><strong>بيانات الجلسة والتخزين المحلي:</strong> رمز المصادقة (Token)، وتفضيل اللغة (العربية/الإنجليزية)، وذاكرة مؤقتة آمنة لتحسين سرعة التطبيق.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. خصوصية الأطفال واللاعبين تحت 18 عاماً</h2>
+        <p>
+          تخدم الأكاديمية الفئات العمرية من 4 إلى 18 عاماً؛ لذلك تتم إدارة حسابات اللاعبين القُصّر تحت إشراف <strong>ولي الأمر</strong> المسجل لدى الأكاديمية.
+        </p>
+        <ul>
+          <li>يتم إنشاء الحسابات وربطها بأولياء الأمور عبر إدارة الأكاديمية فقط، ولا يتيح التطبيق التسجيل العام المفتوح دون التحقق من الإدارة.</li>
+          <li>لا يعرض التطبيق أي إعلانات تجارية ولا يشارك بيانات الأطفال مع أي شبكات إعلانية أو جهات تسويق خارجية.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. أذونات الجهاز المستخدمة</h2>
+        <ul>
+          <li><strong>الكاميرا (Camera):</strong> تُستخدم حصراً لمسح رموز الاستجابة السريعة (QR Code) عند تسجيل حضور الحصص التدريبية أو الفعاليات، ولا يتم تسجيل أو حفظ أي صور أو فيديو دون إذن صريح.</li>
+          <li><strong>الإشعارات (Push Notifications):</strong> لإرسال تنبيهات مواعيد التدريبات، أخبار وفعاليات الأكاديمية، وتأكيدات الدفع والاشتراكات.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>5. أمان البيانات ومشاركتها</h2>
+        <p>
+          تُشفّر جميع الاتصالات بين التطبيق وخوادم الأكاديمية باستخدام بروتوكول <strong>HTTPS</strong>. كما نُطبق صلاحيات وصول دقيقة تضمن أن كل ولي أمر أو لاعب لا يطّلع إلا على بياناته وبيانات أبنائه المرتبطين بحسابه فقط.
+        </p>
+        <p>
+          لا نقوم ببيع أو تأجير أو مشاركة البيانات الشخصية مع أطراف ثالثة، باستثناء مزودي البنية التحتية اللازمين لتشغيل الخدمة (مثل خدمة الاستضافة وإرسال رسائل البريد الإلكتروني الخاصة بالفواتير).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>6. الاحتفاظ بالبيانات وحقوقك (حذف الحساب)</h2>
+        <p>
+          نحتفظ ببيانات العضوية طوال فترة اشتراك اللاعب في الأكاديمية أو حسب ما تقتضيه المتطلبات المحاسبية والقانونية. ويحق لولي الأمر أو العضو في أي وقت طلب:
+        </p>
+        <ul>
+          <li>الاطلاع على البيانات المسجلة أو تحديثها وتصحيحها.</li>
+          <li>طلب حذف الحساب والبيانات الشخصية المرتبطة به عبر التواصل مع إدارة الأكاديمية.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>7. التواصل والدعم الفني</h2>
+        <p>
+          لأي استفسارات تتعلق بسياسة الخصوصية أو طلبات تعديل وحذف البيانات، يمكنكم التواصل مع إدارة <strong>أكاديمية الفراعنة الرياضية</strong> عبر القنوات الرسمية التالية:
+        </p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">البريد الإلكتروني الرسمي</span>
+            <a href="mailto:pharaohssportsacademy@gmail.com" dir="ltr">pharaohssportsacademy@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">الهاتف والواتساب</span>
+            <a href="tel:+96560006426" dir="ltr">+965 6000 6426</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">الموقع الإلكتروني</span>
+            <a href="http://www.pharaohs.academy" target="_blank" rel="noopener" dir="ltr">www.pharaohs.academy</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- English Content -->
+    <main id="content-en" dir="ltr" lang="en" hidden>
+      <div class="card">
+        <div class="badge-row">
+          <span class="badge">Last Updated: December 2026</span>
+          <span class="badge gold">Pharaohs Sports Academy — Est. 2012</span>
+        </div>
+        <h2>1. Introduction &amp; Commitment</h2>
+        <p>
+          <strong>Pharaohs Sports Academy</strong> (Kuwait — established in 2012) is committed to protecting the privacy of our athletes, parents/guardians, coaches, and users of our mobile application and digital services.
+        </p>
+        <p>
+          This Privacy Policy explains how we collect, use, and safeguard personal information when using the academy application across our branches in Kuwait (Salmiya, Boulevard, Maidan Hawalli, Farwaniya, Fintas, and Abu Halifa).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>2. Information We Collect</h2>
+        <ul>
+          <li><strong>Account &amp; Profile Details:</strong> Full name (Arabic/English), phone number, optional email address, date of birth (for age-group placement), gender, and linked parent/guardian details.</li>
+          <li><strong>Sports &amp; Training Activity:</strong> Branch, sport/program (Football, Goalkeeper Training, Summer Camp), training group, attendance and make-up logs, and coach evaluations.</li>
+          <li><strong>Subscriptions &amp; Billing:</strong> Plan enrollments, payment receipts, store orders, and balance records. Sensitive payment card credentials are never stored on the device.</li>
+          <li><strong>Media &amp; Photos:</strong> Optional athlete profile photo and academy training media published by academy administration.</li>
+          <li><strong>Session &amp; Local Preferences:</strong> Authentication token, language preference (Arabic/English), and lightweight local cache for reliable performance.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Children &amp; Guardian Privacy (Ages 4–18)</h2>
+        <p>
+          Because our academy serves youth athletes aged 4 to 18, accounts for minors are managed under the supervision of a registered <strong>parent or legal guardian</strong>.
+        </p>
+        <ul>
+          <li>Member and guardian accounts are provisioned and linked directly by academy administration.</li>
+          <li>We do not display third-party advertisements or share children's data with ad networks or data brokers.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Device Permissions</h2>
+        <ul>
+          <li><strong>Camera:</strong> Used solely to scan QR codes for quick training session attendance check-in. No video or photos are recorded without user action.</li>
+          <li><strong>Push Notifications:</strong> Used to deliver schedule reminders, academy news and events, and payment/subscription updates.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>5. Data Security &amp; Sharing</h2>
+        <p>
+          All communications between the mobile app and academy servers are encrypted using <strong>HTTPS</strong>. Strict role- and guardian-scoped access controls ensure users can only view records belonging to their linked athlete(s).
+        </p>
+        <p>
+          We never sell or rent personal data. Information is only processed by essential infrastructure providers (such as secure hosting and transactional email delivery for invoices).
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>6. Data Retention &amp; Your Rights</h2>
+        <p>
+          We retain membership records while an athlete is enrolled or as required for accounting and legal compliance. Parents and members may request at any time to:
+        </p>
+        <ul>
+          <li>Review, update, or correct their personal information.</li>
+          <li>Request deletion of their account and associated personal data by contacting academy administration.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>7. Contact &amp; Support</h2>
+        <p>
+          For any privacy inquiries, data correction requests, or account deletion requests, please contact <strong>Pharaohs Sports Academy</strong>:
+        </p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">Official Email</span>
+            <a href="mailto:pharaohssportsacademy@gmail.com">pharaohssportsacademy@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Phone &amp; WhatsApp</span>
+            <a href="tel:+96560006426">+965 6000 6426</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Website</span>
+            <a href="http://www.pharaohs.academy" target="_blank" rel="noopener">www.pharaohs.academy</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2026 Pharaohs Sports Academy (أكاديمية الفراعنة الرياضية). All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isAr = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('content-ar').hidden = !isAr;
+      document.getElementById('content-en').hidden = isAr;
+      document.getElementById('btn-ar').classList.toggle('active', isAr);
+      document.getElementById('btn-en').classList.toggle('active', !isAr);
+      document.getElementById('header-title').textContent = isAr
+        ? 'أكاديمية الفراعنة الرياضية'
+        : 'Pharaohs Sports Academy';
+      document.getElementById('header-sub').textContent = isAr
+        ? 'سياسة الخصوصية وحماية البيانات — دولة الكويت (تأسست ٢٠١٢)'
+        : 'Privacy Policy & Data Protection — Kuwait (Est. 2012)';
+    }
+  </script>
+</body>
+</html>
